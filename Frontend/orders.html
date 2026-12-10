@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders - FoodFusion</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/orders.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                🍴 FoodFusion
+            </a>
+
+            <div class="nav-links">
+
+                <a href="restaurants.html">
+                    Restaurants
+                </a>
+
+                <a href="orders.html" class="active">
+                    My Orders
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="cart.html" class="cart-button">
+                    🛒 Cart
+                    <span id="cartCount">0</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE -->
+
+    <main class="orders-page">
+
+        <div class="orders-container">
+
+            <div class="orders-header">
+
+                <div>
+
+                    <h1>
+                        My Orders
+                    </h1>
+
+                    <p>
+                        Track and manage your FoodFusion orders
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="refresh-button"
+                    onclick="loadOrders()">
+
+                    ↻ Refresh
+
+                </button>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="order-filters">
+
+                <button
+                    class="filter-button active"
+                    onclick="filterOrders('ALL', this)">
+
+                    All Orders
+
+                </button>
+
+                <button
+                    class="filter-button"
+                    onclick="filterOrders('PLACED', this)">
+
+                    Placed
+
+                </button>
+
+                <button
+                    class="filter-button"
+                    onclick="filterOrders('PREPARING', this)">
+
+                    Preparing
+
+                </button>
+
+                <button
+                    class="filter-button"
+                    onclick="filterOrders('OUT_FOR_DELIVERY', this)">
+
+                    Out for Delivery
+
+                </button>
+
+                <button
+                    class="filter-button"
+                    onclick="filterOrders('DELIVERED', this)">
+
+                    Delivered
+
+                </button>
+
+            </div>
+
+
+            <!-- LOADING -->
+
+            <div
+                id="ordersLoading"
+                class="orders-loading">
+
+                Loading your orders...
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                id="ordersError"
+                class="orders-error hidden">
+
+                <h3>
+                    Unable to load orders
+                </h3>
+
+                <p id="errorMessage">
+                    Please try again.
+                </p>
+
+                <button
+                    onclick="loadOrders()">
+
+                    Try Again
+
+                </button>
+
+            </div>
+
+
+            <!-- EMPTY -->
+
+            <div
+                id="emptyOrders"
+                class="empty-orders hidden">
+
+                <div class="empty-icon">
+                    📦
+                </div>
+
+                <h2>
+                    No Orders Yet
+                </h2>
+
+                <p>
+                    You haven't placed any orders yet.
+                </p>
+
+                <button
+                    onclick="window.location.href='restaurants.html'">
+
+                    Order Food
+
+                </button>
+
+            </div>
+
+
+            <!-- ORDERS -->
+
+            <div
+                id="ordersList"
+                class="orders-list hidden">
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h3>
+                    🍴 FoodFusion
+                </h3>
+
+                <p>
+                    Your favorite food, delivered to your door.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="restaurants.html">
+                    Restaurants
+                </a>
+
+                <a href="orders.html">
+                    My Orders
+                </a>
+
+                <a href="demo-map.html">
+                    Delivery Map
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 FoodFusion. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+
+</body>
+
+</html>

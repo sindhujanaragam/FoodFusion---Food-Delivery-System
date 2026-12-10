@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodFusion - Manage Orders</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-orders.css">
+</head>
+
+<body>
+<nav class="admin-navbar">
+
+    <div class="admin-brand">
+        🍴 FoodFusion
+        <span>Admin</span>
+    </div>
+
+    <div class="admin-nav-actions">
+
+        <button onclick="goDashboard()">
+            Dashboard
+        </button>
+
+        <button onclick="goRestaurants()">
+            Restaurants
+        </button>
+
+        <button onclick="goFood()">
+            Food
+        </button>
+
+        <button onclick="goDeliveryPartners()">
+            Delivery Partners
+        </button>
+
+        <button onclick="adminLogout()">
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+<main class="admin-page">
+
+    <div class="admin-container">
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <p class="page-label">
+                    ADMIN PANEL
+                </p>
+
+                <h1>
+                    Manage Orders
+                </h1>
+
+                <p>
+                    View and update customer orders.
+                </p>
+
+            </div>
+
+            <button
+                class="refresh-button"
+                onclick="loadAdminOrders()"
+            >
+                🔄 Refresh
+            </button>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="order-filters">
+
+            <button
+                class="filter-button active"
+                onclick="filterAdminOrders('ALL', this)"
+            >
+                All
+            </button>
+
+            <button
+                class="filter-button"
+                onclick="filterAdminOrders('PLACED', this)"
+            >
+                Placed
+            </button>
+
+            <button
+                class="filter-button"
+                onclick="filterAdminOrders('PREPARING', this)"
+            >
+                Preparing
+            </button>
+
+            <button
+                class="filter-button"
+                onclick="filterAdminOrders('READY_FOR_PICKUP', this)"
+            >
+                Ready for Pickup
+            </button>
+
+            <button
+                class="filter-button"
+                onclick="filterAdminOrders('OUT_FOR_DELIVERY', this)"
+            >
+                Out for Delivery
+            </button>
+
+            <button
+                class="filter-button"
+                onclick="filterAdminOrders('DELIVERED', this)"
+            >
+                Delivered
+            </button>
+
+            <button
+                class="filter-button"
+                onclick="filterAdminOrders('CANCELLED', this)"
+            >
+                Cancelled
+            </button>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="ordersLoading"
+            class="loading-message"
+        >
+            Loading orders...
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div
+            id="ordersError"
+            class="error-message hidden"
+        ></div>
+
+
+        <!-- ORDERS -->
+
+        <section
+            id="adminOrdersContainer"
+            class="admin-orders"
+        ></section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= ORDER MODAL ================= -->
+
+<div
+    id="orderModal"
+    class="modal hidden"
+>
+
+    <div class="modal-content order-modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Update Order
+            </h2>
+
+            <button
+                class="close-button"
+                onclick="closeOrderModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div id="orderModalContent">
+
+            <!-- JavaScript inserts order information -->
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                class="cancel-button"
+                onclick="closeOrderModal()"
+            >
+                Close
+            </button>
+
+            <button
+                class="save-button"
+                id="updateOrderButton"
+                onclick="updateOrderStatus()"
+            >
+                Update Status
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="js/api.js"></script>
+<script src="js/admin-orders.js"></script>
+
+</body>
+</html>

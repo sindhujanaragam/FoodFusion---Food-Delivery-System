@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FoodFusion - Modern online food ordering platform">
+    <title>FoodFusion | Good Food, Delivered Your Way</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="brand-logo" aria-label="FoodFusion home">
+            <img src="assets/foodfusion-logo.svg" alt="FoodFusion">
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a class="active" href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+            <a href="orders.html">My Orders</a>
+            <a href="decision-wheel.html">Decision Wheel</a>
+            <a href="multi-restaurant.html">Multi-Restaurant</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="cart.html" class="icon-action" aria-label="Cart">
+                <span class="nav-symbol">C</span>
+                <span id="cartCount">0</span>
+            </a>
+            <a href="login.html" id="loginButton" class="login-button">Login</a>
+            <a href="profile.html" id="profileButton" class="profile-button hidden">Profile</a>
+        </div>
+    </div>
+</header>
+
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-copy">
+                <div class="eyebrow"><span></span> FRESH &nbsp;•&nbsp; FAST &nbsp;•&nbsp; DELICIOUS</div>
+                <h1>Good Food,<br><em>Delivered Your Way</em></h1>
+                <p>Discover trusted restaurants, order your favourites and enjoy a seamless delivery experience from one elegant platform.</p>
+                <div class="hero-actions">
+                    <a href="restaurants.html" class="primary-button">Explore Restaurants <span>→</span></a>
+                    <a href="decision-wheel.html" class="secondary-button">Find Something to Eat</a>
+                </div>
+                <div class="trust-row">
+                    <div><strong>Fast delivery</strong><small>At your doorstep</small></div>
+                    <div><strong>Secure payment</strong><small>UPI, cards & COD</small></div>
+                    <div><strong>Live tracking</strong><small>Know your order</small></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-photo-frame">
+                    <img src="assets/hero-food.jpg" alt="Fresh food including pizza, burger and rice">
+                    <div class="photo-badge"><strong>Top rated</strong><span>Freshly prepared favourites</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="section-container search-card">
+            <div>
+                <span class="section-label">DISCOVER YOUR NEXT MEAL</span>
+                <h2>What are you craving today?</h2>
+                <p>Search by restaurant, cuisine or dish.</p>
+            </div>
+            <div class="search-box">
+                <label class="visually-hidden" for="homeSearch">Search food or restaurant</label>
+                <span class="search-symbol">⌕</span>
+                <input type="text" id="homeSearch" placeholder="Pizza, biryani, burger, restaurant...">
+                <button id="searchButton" class="primary-button">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories-section">
+        <div class="section-container">
+            <div class="section-heading">
+                <div><span class="section-label">EXPLORE</span><h2>Popular Categories</h2><p>Quickly find what you love.</p></div>
+            </div>
+            <div class="category-grid">
+                <button type="button" class="category-card" onclick="searchCategory('Pizza')"><span>01</span><h3>Pizza</h3><small>Italian favourites</small></button>
+                <button type="button" class="category-card" onclick="searchCategory('Burgers')"><span>02</span><h3>Burgers</h3><small>Classic & loaded</small></button>
+                <button type="button" class="category-card" onclick="searchCategory('Biryani')"><span>03</span><h3>Biryani</h3><small>Rich & aromatic</small></button>
+                <button type="button" class="category-card" onclick="searchCategory('South Indian')"><span>04</span><h3>South Indian</h3><small>Comfort classics</small></button>
+                <button type="button" class="category-card" onclick="searchCategory('Chinese')"><span>05</span><h3>Chinese</h3><small>Wok favourites</small></button>
+                <button type="button" class="category-card" onclick="searchCategory('Desserts')"><span>06</span><h3>Desserts</h3><small>Sweet finishes</small></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="restaurants-section">
+        <div class="section-container">
+            <div class="section-heading">
+                <div><span class="section-label">TOP PICKS</span><h2>Featured Restaurants</h2><p>Popular restaurants available near you.</p></div>
+                <a href="restaurants.html" class="view-all">View All <span>→</span></a>
+            </div>
+            <div id="restaurantContainer" class="restaurant-grid">
+                <div class="loading">Loading restaurants...</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="section-container">
+            <div class="section-heading centered">
+                <span class="section-label">WHY FOODFUSION?</span>
+                <h2>Designed around your everyday ordering</h2>
+                <p>Simple tools that make ordering, group choices and delivery easier.</p>
+            </div>
+            <div class="features-grid">
+                <article class="feature-card"><div class="feature-mark">DW</div><h3>Decision Wheel</h3><p>Turn group indecision into a quick and fun food choice.</p><a href="decision-wheel.html">Explore feature →</a></article>
+                <article class="feature-card"><div class="feature-mark">MR</div><h3>Multi-Restaurant</h3><p>Combine nearby restaurants while keeping delivery practical.</p><a href="multi-restaurant.html">Explore feature →</a></article>
+                <article class="feature-card"><div class="feature-mark">TR</div><h3>Simple Tracking</h3><p>Follow your order through preparation, pickup and delivery.</p><a href="orders.html">Track orders →</a></article>
+                <article class="feature-card"><div class="feature-mark">NU</div><h3>Order Updates</h3><p>Stay informed about important order and delivery changes.</p><a href="notifications.html">View updates →</a></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-section">
+        <div class="section-container">
+            <div class="section-heading centered"><span class="section-label">SIMPLE PROCESS</span><h2>How FoodFusion works</h2></div>
+            <div class="steps-grid">
+                <div class="step"><div class="step-number">01</div><h3>Discover</h3><p>Explore restaurants and cuisines.</p></div>
+                <div class="step"><div class="step-number">02</div><h3>Choose</h3><p>Select dishes and add them to your cart.</p></div>
+                <div class="step"><div class="step-number">03</div><h3>Order</h3><p>Checkout using your preferred payment method.</p></div>
+                <div class="step"><div class="step-number">04</div><h3>Enjoy</h3><p>Follow delivery progress and enjoy your meal.</p></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column brand-column"><img src="assets/foodfusion-logo.svg" alt="FoodFusion"><p>A modern food ordering platform designed for convenient individual and group ordering.</p></div>
+        <div class="footer-column"><h3>Quick Links</h3><a href="index.html">Home</a><a href="restaurants.html">Restaurants</a><a href="orders.html">Orders</a><a href="cart.html">Cart</a></div>
+        <div class="footer-column"><h3>Features</h3><a href="decision-wheel.html">Decision Wheel</a><a href="multi-restaurant.html">Multi-Restaurant</a><a href="orders.html">Order Tracking</a></div>
+        <div class="footer-column"><h3>Account</h3><a href="login.html">Login</a><a href="register.html">Register</a><a href="profile.html">Profile</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 FoodFusion. All rights reserved.</p></div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/restaurants.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    loadRestaurants();
+    updateCartCount();
+    updateNavigation();
+    const searchButton = document.getElementById("searchButton");
+    const searchInput = document.getElementById("homeSearch");
+    function performSearch() {
+        const keyword = searchInput.value.trim();
+        if (!keyword) { alert("Please enter a food or restaurant name."); return; }
+        window.location.href = "restaurants.html?search=" + encodeURIComponent(keyword);
+    }
+    searchButton.addEventListener("click", performSearch);
+    searchInput.addEventListener("keydown", event => { if (event.key === "Enter") performSearch(); });
+});
+function searchCategory(category) { window.location.href = "restaurants.html?search=" + encodeURIComponent(category); }
+</script>
+</body>
+</html>

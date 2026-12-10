@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - FoodFusion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/payment.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">🍴 FoodFusion</a>
+        <div class="nav-links">
+            <a href="restaurants.html">Restaurants</a>
+            <a href="orders.html">My Orders</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-button">🛒 Cart <span id="cartCount">0</span></a>
+            <a href="profile.html" class="profile-button">👤 Profile</a>
+        </div>
+    </div>
+</nav>
+
+<main class="payment-page">
+    <div class="payment-shell">
+        <div class="payment-header">
+            <a href="checkout.html" class="payment-back">← Back to Checkout</a>
+            <p class="payment-kicker">FOODFUSION PAYMENT MODULE</p>
+            <h1>Complete your payment</h1>
+            <p>Demo payment only — no real money is charged.</p>
+        </div>
+
+        <div id="paymentError" class="payment-error hidden"></div>
+
+        <div class="payment-layout">
+            <section class="payment-card">
+                <div class="payment-card-heading">
+                    <div>
+                        <p class="payment-kicker">PAYMENT METHOD</p>
+                        <h2>Choose how you want to pay</h2>
+                    </div>
+                    <span class="secure-pill">🔒 Demo Secure</span>
+                </div>
+
+                <div class="payment-method-grid">
+                    <label class="payment-method selected">
+                        <input type="radio" name="paymentMethod" value="COD" checked>
+                        <span class="payment-method-icon">💵</span>
+                        <span>
+                            <strong>Cash on Delivery</strong>
+                            <small>Pay when your food arrives</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="UPI">
+                        <span class="payment-method-icon">📱</span>
+                        <span>
+                            <strong>UPI</strong>
+                            <small>Demo UPI payment confirmation</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-method">
+                        <input type="radio" name="paymentMethod" value="CARD">
+                        <span class="payment-method-icon">💳</span>
+                        <span>
+                            <strong>Card</strong>
+                            <small>Demo credit/debit card payment</small>
+                        </span>
+                    </label>
+                </div>
+
+                <div id="demoPaymentFields" class="demo-payment-fields hidden">
+                    <div class="demo-field">
+                        <label id="demoFieldLabel">Demo payment detail</label>
+                        <input id="demoPaymentValue" placeholder="Enter any demo value">
+                    </div>
+                    <p>For a college demonstration, any value is accepted and a demo transaction reference is generated.</p>
+                </div>
+
+                <button id="confirmPaymentButton" class="confirm-payment-button" type="button">
+                    Confirm Payment & Place Order
+                </button>
+            </section>
+
+            <aside class="payment-summary-card">
+                <div class="summary-top">
+                    <span>Order total</span>
+                    <strong id="paymentTotal">₹0.00</strong>
+                </div>
+                <div class="payment-summary-list">
+                    <div><span>Items</span><strong id="paymentSubtotal">₹0.00</strong></div>
+                    <div><span>Delivery</span><strong id="paymentDelivery">₹0.00</strong></div>
+                    <div><span>Tax</span><strong id="paymentTax">₹0.00</strong></div>
+                    <div><span>Discount</span><strong id="paymentDiscount">- ₹0.00</strong></div>
+                </div>
+                <div class="smart-routing-box">
+                    <span>📍</span>
+                    <div>
+                        <strong>Smart 5 km delivery</strong>
+                        <p id="routingMessage">Checking your delivery location...</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

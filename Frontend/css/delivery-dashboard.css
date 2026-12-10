@@ -1,0 +1,316 @@
+/* =========================================
+   FOODFUSION DELIVERY PARTNER DASHBOARD
+   Matches the existing FoodFusion admin UI
+========================================= */
+
+.delivery-page .dashboard-header {
+    margin-bottom: 30px;
+}
+
+.delivery-page .dashboard-header h1 {
+    margin: 0;
+    font-size: 32px;
+    color: #222;
+}
+
+.delivery-page .dashboard-header p:last-child {
+    margin-top: 8px;
+    color: #777;
+}
+
+.delivery-page .partner-subtitle {
+    margin-top: 7px;
+    color: #777;
+    font-size: 14px;
+}
+
+.delivery-page .refresh-button {
+    border: none;
+    background: #ff6b35;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.delivery-page .refresh-button:hover {
+    background: #e85b20;
+}
+
+.delivery-page .delivery-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.delivery-page .delivery-stat-card {
+    background: #fff;
+    padding: 23px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.delivery-page .delivery-stat-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff0e8;
+    font-size: 26px;
+}
+
+.delivery-page .delivery-stat-card p {
+    margin: 0 0 5px;
+    color: #777;
+    font-size: 14px;
+}
+
+.delivery-page .delivery-stat-card h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #222;
+}
+
+.delivery-page .delivery-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.delivery-page .delivery-section > h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.delivery-page .delivery-orders {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.delivery-page .delivery-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.delivery-page .delivery-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.delivery-page .delivery-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.delivery-page .delivery-card h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    color: #333;
+}
+
+.delivery-page .restaurant-name {
+    color: #888;
+    font-size: 13px;
+}
+
+.delivery-page .status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #fff0e8;
+    color: #e85b20;
+    white-space: nowrap;
+}
+
+.delivery-page .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 17px 0;
+}
+
+.delivery-page .detail-grid div {
+    padding: 11px;
+    border-radius: 8px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    color: #555;
+    font-size: 13px;
+}
+
+.delivery-page .detail-grid b {
+    color: #333;
+}
+
+.delivery-page .delivery-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.delivery-page .delivery-actions button {
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delivery-page .delivery-actions .primary {
+    border-color: #b84600;
+    background: #b84600;
+    color: #fff;
+}
+
+.delivery-page .delivery-actions .primary:hover {
+    border-color: #a33e00;
+    background: #a33e00;
+}
+
+.delivery-page .message {
+    color: #777;
+    margin: 10px 0;
+}
+
+.delivery-page .delivery-empty {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+@media (max-width: 850px) {
+    .delivery-page .delivery-orders {
+        grid-template-columns: 1fr;
+    }
+
+    .delivery-page .delivery-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .delivery-page .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .delivery-page .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .delivery-page .delivery-actions {
+        flex-direction: column;
+    }
+}
+
+
+.delivery-page .delivery-location-banner {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 21px;
+    margin-bottom: 24px;
+    border: 1px solid #ffd7c6;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff, #fff5ef);
+}
+
+.delivery-page .delivery-location-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #ffeadf;
+    font-size: 25px;
+}
+
+.delivery-page .delivery-location-banner h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.delivery-page .delivery-location-banner p:last-child {
+    margin: 3px 0 0;
+    color: #777;
+    font-size: 12px;
+}
+
+.delivery-page .smart-order-note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fff6ee;
+    color: #a94916;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   COLLEGE DEMO TRACKING
+============================================================ */
+.demo-tracking-panel {
+    background: linear-gradient(135deg, #fff, #fff7f2);
+    border: 1px solid #ffd9c8;
+    border-radius: 22px;
+    padding: 22px;
+    margin-bottom: 26px;
+    box-shadow: 0 8px 28px rgba(255,107,53,.08);
+}
+.demo-tracking-heading { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; margin-bottom:18px; }
+.demo-tracking-heading h2 { margin:3px 0 6px; font-size:22px; color:#252525; }
+.demo-tracking-heading p:not(.page-label) { margin:0; color:#777; font-size:13px; }
+.demo-mode-badge { background:#f2f2f2; color:#666; border-radius:999px; padding:7px 12px; font-size:11px; font-weight:800; letter-spacing:.4px; white-space:nowrap; }
+.demo-mode-badge.running { background:#fff0e8; color:#e85b20; }
+.demo-tracking-body { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); gap:20px; }
+.demo-map-preview { position:relative; overflow:hidden; min-height:320px; border-radius:18px; background:#eee; border:1px solid #f0d7ca; }
+.demo-map-preview img { width:100%; height:100%; min-height:320px; object-fit:cover; display:block; }
+.demo-partner-dot { position:absolute; transform:translate(-50%,-50%); width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:#ff6b35; color:#fff; border:4px solid #fff; box-shadow:0 5px 18px rgba(0,0,0,.22); font-size:23px; transition:left .7s ease, top .7s ease; z-index:3; }
+.demo-route-label { position:absolute; left:14px; bottom:12px; background:rgba(255,255,255,.94); color:#8d431f; padding:8px 11px; border-radius:10px; font-size:11px; font-weight:700; box-shadow:0 3px 12px rgba(0,0,0,.08); }
+.demo-tracking-controls { background:#fff; border:1px solid #eee; border-radius:18px; padding:18px; }
+.demo-current-order { display:flex; flex-direction:column; gap:4px; padding-bottom:14px; border-bottom:1px solid #eee; }
+.demo-current-order span { font-size:11px; text-transform:uppercase; color:#999; font-weight:700; }
+.demo-current-order strong { color:#333; font-size:15px; }
+.demo-stage { min-height:42px; display:flex; align-items:center; color:#555; font-size:13px; font-weight:700; margin:16px 0; }
+.demo-progress-track { height:9px; background:#f0f0f0; border-radius:999px; overflow:hidden; }
+.demo-progress-bar { width:0; height:100%; background:linear-gradient(90deg,#ff8a57,#ff5b2a); border-radius:999px; transition:width .6s ease; }
+.demo-progress-meta { display:flex; justify-content:space-between; margin:8px 0 16px; font-size:11px; color:#888; font-weight:700; }
+.demo-control-row { display:flex; gap:9px; }
+.demo-control-row button { border:0; border-radius:10px; padding:11px 14px; cursor:pointer; font-weight:800; font-size:12px; }
+.demo-primary { background:#ff6b35; color:#fff; flex:1; }
+.demo-primary:hover { background:#e85b20; }
+.demo-secondary { background:#f5f5f5; color:#555; }
+.demo-help { display:block; margin-top:13px; color:#999; line-height:1.5; }
+@media (max-width:850px) { .demo-tracking-body { grid-template-columns:1fr; } .demo-tracking-heading { flex-direction:column; } }
+
+
+/* Clear, presentation-friendly simulated route legend */
+.demo-map-preview { position: relative; }
+.demo-map-legend-inline { position:absolute; left:12px; right:12px; bottom:12px; display:flex; flex-wrap:wrap; gap:8px; z-index:3; }
+.demo-map-legend-inline span { background:rgba(255,255,255,.94); border:1px solid #ead8ce; border-radius:999px; padding:6px 10px; font-size:12px; font-weight:700; color:#46362f; }
+.delivery-section-help { margin: -4px 0 14px; color:#6b7280; font-size:14px; }

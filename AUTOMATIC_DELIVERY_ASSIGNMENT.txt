@@ -1,0 +1,10 @@
+FoodFusion automatic delivery assignment
+
+1. Delivery partner logs in and allows browser location.
+2. While AVAILABLE and without an active order, the dashboard continuously posts the partner latitude/longitude.
+3. When the first order is created, the backend attempts to reserve the nearest AVAILABLE partner mapped to every active restaurant using simulated demo coordinates. The partner can accept only after the order becomes READY_FOR_PICKUP.
+4. The partner with the lowest average distance to the order restaurants is automatically assigned.
+5. The partner becomes BUSY so another order is not assigned simultaneously.
+6. When the partner marks an order DELIVERED, they become AVAILABLE again and the backend immediately searches for the next READY_FOR_PICKUP order near their current location.
+7. Every automatic assignment and delivery completion creates an ADMIN notification. The admin dashboard polls notifications every 10 seconds and shows an unread badge.
+8. Simulated coordinates are used for this educational demo, so device GPS is not required. If automatic assignment fails, the order remains unassigned with an admin notification and the admin can assign an eligible available partner manually.

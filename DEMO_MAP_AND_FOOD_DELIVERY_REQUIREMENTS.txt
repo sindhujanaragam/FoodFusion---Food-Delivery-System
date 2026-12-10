@@ -1,0 +1,84 @@
+FoodFusion - Demo Map & Food Delivery Module
+============================================
+
+NEW DEMO MAP
+------------
+Frontend/demo-map.html
+Frontend/js/demo-map.js
+Frontend/css/demo-map.css
+Frontend/assets/foodfusion-demo-map.png
+
+The project now contains a bundled, fictional FoodFusion map image for academic/demo use.
+It is NOT a real-world navigation map. It uses the restaurants already stored in MongoDB and
+places them on the demo canvas. Restaurant distance classification uses the project's restaurant
+latitude/longitude when available and a 5 km smart-delivery radius around the demo customer.
+
+The demo map shows:
+- Customer location
+- All project restaurants
+- Restaurants within 5 km marked INCLUDED
+- Restaurants beyond 5 km marked CANCELLED for a multi-restaurant order
+- Delivery partner
+- Optimized pickup route
+- Smart delivery radius
+- Delivery-fee summary
+- One-partner / multiple-pickup workflow
+- Delivery simulation button
+
+LIVE TRACKING
+-------------
+Real browser GPS remains supported. When partner GPS is available, the order details page uses
+Leaflet/OpenStreetMap tracking. When GPS has not started, the bundled FoodFusion demo map is shown
+so the feature can still be demonstrated during a review.
+
+STANDARD FOOD DELIVERY FEATURES PRESENT
+---------------------------------------
+Customer:
+- Registration/login/profile
+- Restaurant browsing/search/filtering
+- Food item browsing
+- Favorites
+- Decision wheel
+- Cart and multi-restaurant cart
+- 5 km smart multi-restaurant routing
+- Checkout and address/location selection
+- Demo payment: COD, UPI, Card
+- Order creation and order history
+- Order details and status timeline
+- Live delivery tracking
+- Reorder
+- Notifications
+- Reviews
+
+Admin:
+- Admin login/dashboard
+- Restaurant management
+- Food management
+- Order management
+- Manual delivery-partner assignment
+- Restaurant-to-partner mapping
+- Partner availability management
+- Delivery completion notifications
+
+Delivery Partner:
+- Separate login
+- Assigned orders
+- Pickup
+- Start delivery
+- Browser GPS sharing
+- Live tracking
+- Mark delivered
+
+SMART MULTI-RESTAURANT RULE
+---------------------------
+For a combined order, restaurants within approximately 5 km of the demo/customer location are
+kept for the optimized delivery. Restaurants beyond 5 km are removed from the active combined
+route and their item subtotal is tracked for refund/demo calculation. One delivery partner must
+be mapped to all active restaurants before an admin can assign that order.
+
+MAP PROVIDER NOTE
+-----------------
+The bundled demo map is a custom fictional image. It is intended for a college/project review,
+not for navigation. Real GPS tracking continues to use Leaflet with OpenStreetMap attribution.
+Leaflet's official quick-start documentation demonstrates TileLayer, markers, circles and map
+controls; see https://leafletjs.com/examples/quick-start/ for the standard integration pattern.

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodFusion - Demo Delivery Map</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/demo-map.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">🍴 FoodFusion</a>
+        <div class="nav-links">
+            <a href="restaurants.html">Restaurants</a>
+            <a href="orders.html">My Orders</a>
+            <a href="demo-map.html" class="active">Delivery Map</a>
+        </div>
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-button">🛒 Cart <span id="cartCount">0</span></a>
+        </div>
+    </div>
+</nav>
+
+<main class="demo-map-page">
+    <div class="demo-map-container">
+        <div class="demo-map-heading">
+            <div>
+                <p class="page-label">FOODFUSION DEMO MODE</p>
+                <h1>Smart Delivery Map</h1>
+                <p>Fictional review map using the restaurants already stored in your FoodFusion project.</p>
+            </div>
+            <div class="demo-controls">
+                <button class="demo-button active" id="allButton" onclick="showAllRestaurants()">All Restaurants</button>
+                <button class="demo-button" id="nearbyButton" onclick="showNearbyRestaurants()">Within 5 km</button>
+                <button class="demo-button" id="simulateButton" onclick="simulateDelivery()">▶ Simulate Delivery</button>
+            </div>
+        </div>
+
+        <section class="map-card">
+            <div id="demoMap" class="demo-map-canvas">
+                <div class="map-shade"></div>
+                <div class="map-title-chip">📍 Demo customer area · 5 km smart-delivery radius</div>
+                <div id="serviceRadius" class="service-radius"></div>
+                <div id="routeLayer" class="route-layer"></div>
+                <div id="restaurantPins"></div>
+                <div id="customerPin" class="map-pin customer-pin" style="left:48%;top:47%;">
+                    <span class="pin-icon">🏠</span><span class="pin-label">Customer Home</span>
+                </div>
+                <div id="partnerPin" class="map-pin partner-pin" style="left:60%;top:55%;">
+                    <span class="pin-icon">🏍️</span><span class="pin-label">Delivery Partner</span>
+                </div>
+                <div id="simulationBadge" class="simulation-badge hidden">Demo route simulation active</div>
+                <div class="map-legend">
+                    <div><span class="legend-dot customer-dot"></span> Customer</div>
+                    <div><span class="legend-dot restaurant-dot"></span> Nearby restaurant</div>
+                    <div><span class="legend-dot far-dot"></span> Far restaurant / cancelled</div>
+                    <div><span class="legend-dot partner-dot"></span> Delivery partner</div>
+                    <div><span class="legend-line"></span> Optimized pickup route</div>
+                </div>
+                <div class="north">▲<small>N</small></div>
+            </div>
+        </section>
+
+        <section class="map-summary">
+            <div class="summary-card"><span>📍</span><div><small>Demo customer</small><strong>Central Heights</strong></div></div>
+            <div class="summary-card"><span>🟢</span><div><small>Nearby restaurants</small><strong id="nearbyCount">0</strong></div></div>
+            <div class="summary-card"><span>🔴</span><div><small>Far / cancelled</small><strong id="farCount">0</strong></div></div>
+            <div class="summary-card"><span>💰</span><div><small>Smart delivery fee</small><strong id="feeValue">₹35</strong></div></div>
+        </section>
+
+        <section class="restaurant-route-card">
+            <div class="route-header">
+                <div><p class="page-label">5 KM SMART ROUTING</p><h2>Restaurants used for this demo</h2></div>
+                <span class="route-badge">One partner · Multiple pickups</span>
+            </div>
+            <div id="restaurantList" class="restaurant-list"></div>
+        </section>
+
+        <section class="feature-strip">
+            <div><b>🛒 Browse & Cart</b><span>Search, filters, favorites and multi-restaurant cart.</span></div>
+            <div><b>💳 Demo Payment</b><span>COD, UPI and Card simulation with payment status.</span></div>
+            <div><b>🚴 Partner Assignment</b><span>Admin maps one partner to every active restaurant.</span></div>
+            <div><b>🔔 Notifications</b><span>Admin gets notified when an order is delivered.</span></div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer"><div class="footer-bottom">© 2026 FoodFusion · Demo map for academic/project review</div></footer>
+<script src="js/api.js"></script>
+<script src="js/demo-map.js"></script>
+</body>
+</html>

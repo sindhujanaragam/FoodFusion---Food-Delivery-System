@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodFusion - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="admin-navbar">
+
+        <div class="admin-brand">
+            🍴 FoodFusion
+            <span>Admin</span>
+        </div>
+
+        <div class="admin-user">
+
+            <span id="adminName">
+                Admin
+            </span>
+
+            <button onclick="adminLogout()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= PAGE ================= -->
+
+    <main class="admin-page">
+
+        <div class="admin-container">
+
+            <!-- HEADER -->
+
+            <div class="dashboard-header">
+
+                <div>
+                    <p class="page-label">
+                        ADMIN PANEL
+                    </p>
+
+                    <h1>
+                        Dashboard
+                    </h1>
+
+                    <p>
+                        Manage your FoodFusion food ordering system.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ================= STAT CARDS ================= -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        👥
+                    </div>
+
+                    <div>
+                        <p>Total Users</p>
+
+                        <h2 id="totalUsers">
+                            0
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🍴
+                    </div>
+
+                    <div>
+                        <p>Restaurants</p>
+
+                        <h2 id="totalRestaurants">
+                            0
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🍕
+                    </div>
+
+                    <div>
+                        <p>Food Items</p>
+
+                        <h2 id="totalFoodItems">
+                            0
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📦
+                    </div>
+
+                    <div>
+                        <p>Total Orders</p>
+
+                        <h2 id="totalOrders">
+                            0
+                        </h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= QUICK ACTIONS ================= -->
+
+            <section class="dashboard-section">
+
+                <h2>
+                    Quick Actions
+                </h2>
+
+                <div class="quick-actions">
+
+                    <button
+                        class="action-card"
+                        onclick="openSection('restaurants')"
+                    >
+
+                        <span>🍴</span>
+
+                        <div>
+                            <strong>
+                                Manage Restaurants
+                            </strong>
+
+                            <small>
+                                Add, edit or delete restaurants
+                            </small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="action-card"
+                        onclick="openSection('food')"
+                    >
+
+                        <span>🍕</span>
+
+                        <div>
+                            <strong>
+                                Manage Food
+                            </strong>
+
+                            <small>
+                                Manage menu items
+                            </small>
+                        </div>
+
+                    </button>
+
+
+                    <button
+                        class="action-card"
+                        onclick="openSection('delivery')"
+                    >
+                        <span>🏍️</span>
+                        <div>
+                            <strong>Manage Delivery Partners</strong>
+                            <small>Create partners and map restaurants</small>
+                        </div>
+                    </button>
+
+
+                    <button
+                        class="action-card"
+                        onclick="openSection('orders')"
+                    >
+
+                        <span>📦</span>
+
+                        <div>
+                            <strong>
+                                Manage Orders
+                            </strong>
+
+                            <small>
+                                View and update orders
+                            </small>
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Admin Notifications <span id="notificationBadge" class="notification-badge" style="display:none">0</span></h2>
+                        <p id="deliveryNotificationMessage">Checking delivery updates...</p>
+                    </div>
+                    <button class="refresh-button" onclick="loadDeliveryNotifications()">🔔 Refresh</button>
+                </div>
+                <div id="deliveryNotifications" class="recent-orders-list"></div>
+            </section>
+
+
+            <!-- ================= RECENT ORDERS ================= -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <h2>
+                        Recent Orders
+                    </h2>
+
+                    <button
+                        onclick="openSection('orders')"
+                        class="view-all-button"
+                    >
+                        View All
+                    </button>
+
+                </div>
+
+
+                <div id="recentOrders"
+                     class="recent-orders">
+
+                    <div class="dashboard-loading">
+                        Loading orders...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= SYSTEM STATUS ================= -->
+
+            <section class="dashboard-section">
+
+                <h2>
+                    System Status
+                </h2>
+
+                <div class="system-status">
+
+                    <div class="status-row">
+
+                        <span>
+                            Spring Boot Backend
+                        </span>
+
+                        <strong id="backendStatus"
+                                class="status-checking">
+                            Checking...
+                        </strong>
+
+                    </div>
+
+
+                    <div class="status-row">
+
+                        <span>
+                            MongoDB Database
+                        </span>
+
+                        <strong id="databaseStatus"
+                                class="status-checking">
+                            Checking...
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find a random meal recommendation with FoodFusion.">
+    <title>Food Decision - FoodFusion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feature-pages.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">FoodFusion</a>
+            <nav class="nav-links">
+                <a href="restaurants.html">Restaurants</a>
+                <a href="decision-wheel.html" aria-current="page">Decide</a>
+                <a href="multi-restaurant.html">Multi-Restaurant</a>
+                <a href="orders.html">Orders</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-button">Cart <span id="cartCount">0</span></a>
+                <a href="login.html" id="loginButton" class="login-button">Login</a>
+                <a href="profile.html" id="profileButton" class="profile-button hidden">Profile</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="feature-page section-container">
+        <section class="feature-heading">
+            <p class="section-label">CAN'T PICK A MEAL?</p>
+            <h1>Spin the menu</h1>
+            <p>Every dish from every restaurant is included. Add your own items too, then spin to choose.</p>
+        </section>
+
+        <form id="customItemForm" class="decision-add-form">
+            <label for="customItemName">Add your own item</label>
+            <div class="decision-add-controls">
+                <input id="customItemName" name="itemName" type="text" maxlength="60" placeholder="Type an item name" autocomplete="off" required>
+                <button class="feature-button" type="submit">Add item</button>
+            </div>
+        </form>
+
+        <section class="decision-wheel-layout" aria-label="Food decision wheel">
+            <div class="decision-wheel-control">
+                <div class="decision-wheel-frame">
+                    <span class="decision-wheel-pointer" aria-hidden="true"></span>
+                    <canvas id="decisionWheel" width="600" height="600"></canvas>
+                </div>
+                <button id="spinWheel" class="feature-button decision-spin-button" type="button" disabled>Loading menu...</button>
+            </div>
+
+            <section id="selectedFood" class="decision-selection" aria-live="polite" aria-atomic="true">
+                <p class="section-label">YOUR PICK</p>
+                <p class="decision-empty">Your selected dish will appear here after the spin.</p>
+            </section>
+        </section>
+
+        <output id="decisionMessage" class="feature-message" aria-live="polite">Loading every restaurant's menu...</output>
+
+        <details class="decision-menu">
+            <summary>Included dishes <span id="menuCount">0</span></summary>
+            <ul id="wheelItemList" class="decision-menu-list"></ul>
+        </details>
+        <button id="restoreWheelItems" class="feature-secondary-button decision-restore-button" type="button" hidden>Restore removed restaurant dishes</button>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/decision-wheel.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodFusion - Manage Restaurants</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-restaurants.css">
+</head>
+
+<body>
+
+<nav class="admin-navbar">
+
+    <div class="admin-brand">
+        🍴 FoodFusion
+        <span>Admin</span>
+    </div>
+
+    <div class="admin-nav-actions">
+
+        <button onclick="goDashboard()">
+            Dashboard
+        </button>
+
+        <button onclick="adminLogout()">
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+<main class="admin-page">
+
+    <div class="admin-container">
+
+        <div class="page-header">
+
+            <div>
+                <p class="page-label">ADMIN PANEL</p>
+
+                <h1>Manage Restaurants</h1>
+
+                <p>
+                    Add, update and manage FoodFusion restaurants.
+                </p>
+            </div>
+
+            <button
+                class="add-button"
+                onclick="openAddRestaurant()"
+            >
+                + Add Restaurant
+            </button>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="restaurantSearch"
+                placeholder="Search restaurants..."
+                oninput="filterRestaurants()"
+            >
+
+        </div>
+
+
+        <!-- RESTAURANT LIST -->
+
+        <section class="restaurants-section">
+
+            <div id="restaurantLoading"
+                 class="loading-message">
+
+                Loading restaurants...
+
+            </div>
+
+            <div id="restaurantError"
+                 class="error-message hidden">
+
+            </div>
+
+            <div id="restaurantContainer"
+                 class="restaurant-grid">
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= MODAL ================= -->
+
+<div id="restaurantModal"
+     class="modal hidden">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+                Add Restaurant
+            </h2>
+
+            <button
+                class="close-button"
+                onclick="closeRestaurantModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="restaurantForm">
+
+            <input
+                type="hidden"
+                id="restaurantId"
+            >
+
+
+            <div class="form-group">
+
+                <label for="restaurantName">
+                    Restaurant Name
+                </label>
+
+                <input
+                    type="text"
+                    id="restaurantName"
+                    placeholder="Enter restaurant name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="restaurantDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="restaurantDescription"
+                    placeholder="Enter restaurant description"
+                    rows="3"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="restaurantCuisine">
+                        Cuisine
+                    </label>
+
+                    <input
+                        type="text"
+                        id="restaurantCuisine"
+                        placeholder="Example: Indian"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="restaurantRating">
+                        Rating
+                    </label>
+
+                    <input
+                        type="number"
+                        id="restaurantRating"
+                        min="0"
+                        max="5"
+                        step="0.1"
+                        value="4.0"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="restaurantDelivery">
+                        Delivery Time
+                    </label>
+
+                    <input
+                        type="text"
+                        id="restaurantDelivery"
+                        placeholder="Example: 25-30 min"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="restaurantFee">
+                        Delivery Fee
+                    </label>
+
+                    <input
+                        type="number"
+                        id="restaurantFee"
+                        min="0"
+                        step="1"
+                        value="40"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="restaurantLatitude">Latitude</label>
+                    <input type="number" id="restaurantLatitude" step="any" placeholder="Example: 17.3850">
+                </div>
+
+                <div class="form-group">
+                    <label for="restaurantLongitude">Longitude</label>
+                    <input type="number" id="restaurantLongitude" step="any" placeholder="Example: 78.4867">
+                </div>
+
+            </div>
+
+            <p class="location-field-help">
+                Add restaurant coordinates to enable the smart 5 km multi-restaurant routing.
+            </p>
+
+            <div class="form-group">
+
+                <label for="restaurantImage">
+                    Image URL
+                </label>
+
+                <input
+                    type="url"
+                    id="restaurantImage"
+                    placeholder="https://..."
+                >
+
+            </div>
+
+
+            <div class="form-group checkbox-group">
+
+                <input
+                    type="checkbox"
+                    id="restaurantOpen"
+                    checked
+                >
+
+                <label for="restaurantOpen">
+                    Restaurant is currently open
+                </label>
+
+            </div>
+
+
+            <p id="formError"
+               class="form-error">
+            </p>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    onclick="closeRestaurantModal()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-button"
+                    id="saveRestaurantButton"
+                >
+                    Save Restaurant
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/api.js"></script>
+<script src="js/admin-restaurants.js"></script>
+
+</body>
+</html>

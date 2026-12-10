@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details - FoodFusion</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/order-details.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                🍴 FoodFusion
+            </a>
+
+            <div class="nav-links">
+
+                <a href="restaurants.html">
+                    Restaurants
+                </a>
+
+                <a href="orders.html">
+                    My Orders
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="cart.html" class="cart-button">
+                    🛒 Cart
+                    <span id="cartCount">0</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN -->
+
+    <main class="order-details-page">
+
+        <div class="order-details-container">
+
+            <!-- BACK -->
+
+            <a href="orders.html" class="back-link">
+                ← Back to My Orders
+            </a>
+
+
+            <!-- LOADING -->
+
+            <div id="orderLoading" class="order-loading">
+
+                Loading order details...
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div id="orderError" class="order-error hidden">
+
+                <div class="error-icon">
+                    ⚠️
+                </div>
+
+                <h2>
+                    Order Not Found
+                </h2>
+
+                <p id="orderErrorMessage">
+                    Unable to load this order.
+                </p>
+
+                <button onclick="window.location.href='orders.html'">
+                    Back to Orders
+                </button>
+
+            </div>
+
+
+            <!-- ORDER CONTENT -->
+
+            <div id="orderContent" class="hidden">
+
+
+                <!-- HEADER -->
+
+                <div class="order-details-header">
+
+                    <div>
+
+                        <p class="page-label">
+                            ORDER DETAILS
+                        </p>
+
+                        <h1>
+                            Order #
+                            <span id="orderId">
+                                --
+                            </span>
+                        </h1>
+
+                        <p id="orderDate" class="order-date">
+                            --
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        id="orderStatus"
+                        class="large-status-badge">
+
+                        PLACED
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS TIMELINE -->
+
+                <section class="details-card">
+
+                    <h2>
+                        Order Status
+                    </h2>
+
+                    <div class="status-timeline">
+
+                        <div
+                            id="statusPlaced"
+                            class="timeline-step">
+
+                            <div class="timeline-icon">
+                                ✓
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Order Placed
+                                </strong>
+
+                                <span>
+                                    Your order has been received
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="statusPreparing"
+                            class="timeline-step">
+
+                            <div class="timeline-icon">
+                                2
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Preparing
+                                </strong>
+
+                                <span>
+                                    Restaurant is preparing your food
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="statusDelivery"
+                            class="timeline-step">
+
+                            <div class="timeline-icon">
+                                3
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Out for Delivery
+                                </strong>
+
+                                <span>
+                                    Your food is on the way
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="statusDelivered"
+                            class="timeline-step">
+
+                            <div class="timeline-icon">
+                                4
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Delivered
+                                </strong>
+
+                                <span>
+                                    Order delivered successfully
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- LIVE DELIVERY TRACKING -->
+                <section id="liveTrackingCard" class="details-card live-tracking-card hidden">
+                    <div class="tracking-heading">
+                        <div>
+                            <p class="page-label">LIVE DELIVERY</p>
+                            <h2>Track your delivery partner</h2>
+                        </div>
+                        <span id="trackingLiveBadge" class="tracking-live-badge">● LIVE</span>
+                    </div>
+
+                    <div class="tracking-partner-row">
+                        <div class="tracking-avatar">🏍️</div>
+                        <div>
+                            <strong id="trackingPartnerName">Delivery Partner</strong>
+                            <p id="trackingUpdatedAt">Waiting for live GPS...</p>
+                        </div>
+                    </div>
+
+                    <div id="deliveryMap" class="delivery-map"></div>
+                    <div class="tracking-demo-actions"><button type="button" onclick="window.open('demo-map.html','_blank')">🗺️ Open FoodFusion Demo Map</button></div>
+                    <p id="trackingMessage" class="tracking-message">
+                        Live tracking starts after the partner picks up your order.
+                    </p>
+                </section>
+
+                <section id="smartRoutingNotice" class="details-card smart-routing-notice hidden">
+                    <div class="notice-icon">📍</div>
+                    <div>
+                        <p class="page-label">SMART 5 KM ROUTING</p>
+                        <h2>Delivery route optimized</h2>
+                        <p id="smartRoutingText"></p>
+                    </div>
+                </section>
+
+                <!-- ITEMS -->
+
+                <section class="details-card">
+
+                    <h2>
+                        Ordered Items
+                    </h2>
+
+                    <div id="orderItems">
+                    </div>
+
+                </section>
+
+
+                <!-- TWO COLUMN -->
+
+                <div class="details-grid">
+
+
+                    <!-- DELIVERY -->
+
+                    <section class="details-card">
+
+                        <h2>
+                            Delivery Details
+                        </h2>
+
+                        <div class="detail-row">
+
+                            <span>
+                                Customer
+                            </span>
+
+                            <strong id="customerName">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-row">
+
+                            <span>
+                                Phone
+                            </span>
+
+                            <strong id="customerPhone">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-row">
+
+                            <span>
+                                Address
+                            </span>
+
+                            <strong id="customerAddress">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-row">
+
+                            <span>
+                                City
+                            </span>
+
+                            <strong id="customerCity">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail-row">
+
+                            <span>
+                                Pincode
+                            </span>
+
+                            <strong id="customerPincode">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div class="instructions-box">
+
+                            <span>
+                                Delivery Instructions
+                            </span>
+
+                            <p id="deliveryInstructions">
+                                No special instructions
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- PAYMENT -->
+
+                    <section class="details-card">
+
+                        <h2>
+                            Payment Details
+                        </h2>
+
+
+                        <div class="payment-method-box">
+
+                            <div class="payment-icon">
+                                💳
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Payment Method
+                                </strong>
+
+                                <p id="paymentMethod">
+                                    --
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="bill-section">
+
+                            <h3>
+                                Bill Summary
+                            </h3>
+
+
+                            <div class="bill-row">
+
+                                <span>
+                                    Subtotal
+                                </span>
+
+                                <span id="subtotal">
+                                    ₹0.00
+                                </span>
+
+                            </div>
+
+
+                            <div class="bill-row">
+
+                                <span>
+                                    Delivery Fee
+                                </span>
+
+                                <span id="deliveryFee">
+                                    ₹0.00
+                                </span>
+
+                            </div>
+
+
+                            <div class="bill-row">
+
+                                <span>
+                                    Tax
+                                </span>
+
+                                <span id="tax">
+                                    ₹0.00
+                                </span>
+
+                            </div>
+
+
+                            <div class="bill-row">
+
+                                <span>
+                                    Discount
+                                </span>
+
+                                <span id="discount">
+                                    ₹0.00
+                                </span>
+
+                            </div>
+
+
+                            <div class="bill-total">
+
+                                <span>
+                                    Total
+                                </span>
+
+                                <strong id="total">
+                                    ₹0.00
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+
+                <div class="order-actions">
+
+                    <button
+                        class="primary-action"
+                        onclick="reorderCurrentOrder()">
+
+                        🛒 Reorder
+
+                    </button>
+
+
+                    <button
+                        class="secondary-action"
+                        onclick="window.location.href='restaurants.html'">
+
+                        Continue Shopping
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h3>
+                    🍴 FoodFusion
+                </h3>
+
+                <p>
+                    Your favorite food, delivered to your door.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="restaurants.html">
+                    Restaurants
+                </a>
+
+                <a href="orders.html">
+                    My Orders
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 FoodFusion. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/order-details.js"></script>
+
+</body>
+
+</html>

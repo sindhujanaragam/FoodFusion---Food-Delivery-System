@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodFusion - Delivery Partner Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">🍴 FoodFusion</a>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="restaurants.html">Restaurants</a>
+        </nav>
+        <div class="nav-actions">
+            <a href="login.html" class="login-button">Customer Login</a>
+        </div>
+    </div>
+</header>
+
+<main class="auth-page">
+    <div class="auth-container">
+        <div class="auth-info">
+            <div class="auth-logo">🏍️</div>
+            <h1>Delivery Partner</h1>
+            <p>Login to manage your assigned FoodFusion deliveries.</p>
+
+            <div class="auth-feature">
+                <span>🍴</span>
+                <div>
+                    <strong>Multiple Restaurants</strong>
+                    <p>View orders from all restaurants mapped to you.</p>
+                </div>
+            </div>
+
+            <div class="auth-feature">
+                <span>📦</span>
+                <div>
+                    <strong>Manage Deliveries</strong>
+                    <p>Pick up orders, start delivery and mark them delivered.</p>
+                </div>
+            </div>
+
+            <div class="auth-feature">
+                <span>🔔</span>
+                <div>
+                    <strong>Admin Notification</strong>
+                    <p>The admin is notified when an order is delivered.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2>Delivery Partner Login</h2>
+                <p>Use the credentials created by the admin</p>
+            </div>
+
+            <div id="deliveryLoginError" class="auth-error hidden"></div>
+
+            <form id="deliveryLoginForm">
+                <div class="form-group">
+                    <label for="deliveryEmail">Email Address</label>
+                    <input type="email" id="deliveryEmail" placeholder="Enter your partner email" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryPassword">Password</label>
+                    <input type="password" id="deliveryPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" id="deliveryLoginSubmit" class="auth-submit">Login as Delivery Partner</button>
+            </form>
+
+            <div class="auth-switch">
+                <p>Customer? <a href="login.html">Customer login</a></p>
+                <p>Admin? <a href="admin-login.html">Admin login</a></p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="simple-footer">
+    <p>© 2026 FoodFusion. All rights reserved.</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/delivery-login.js"></script>
+</body>
+</html>

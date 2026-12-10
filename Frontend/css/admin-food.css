@@ -1,0 +1,832 @@
+/* =========================================
+   ADMIN FOOD PAGE
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.admin-navbar {
+    width: 100%;
+    min-height: 70px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.admin-navbar h2 {
+    margin: 0;
+    font-size: 23px;
+    color: #2563eb;
+}
+
+.admin-navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-navbar a,
+.admin-navbar button {
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.admin-navbar a:hover,
+.admin-navbar button:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+/* =========================================
+   MAIN
+   ========================================= */
+
+.admin-food {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #111827;
+}
+
+.page-header p {
+    margin: 7px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.add-button {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background: #1d4ed8;
+}
+
+/* =========================================
+   FILTER AREA
+   ========================================= */
+
+.filter-container {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+}
+
+.filter-container input,
+.filter-container select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+.filter-container input:focus,
+.filter-container select:focus {
+    border-color: #2563eb;
+}
+
+/* =========================================
+   FOOD GRID
+   ========================================= */
+
+#foodContainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+/* =========================================
+   FOOD CARD
+   ========================================= */
+
+.food-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-width: 0;
+}
+
+.food-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.11);
+}
+
+/* =========================================
+   FOOD IMAGE
+   ========================================= */
+
+.food-image-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #e5e7eb;
+}
+
+.food-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+.food-card:hover .food-image {
+    transform: scale(1.04);
+}
+
+/* =========================================
+   FOOD CONTENT
+   ========================================= */
+
+.food-card-content {
+    padding: 18px;
+}
+
+.food-card-content h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    line-height: 1.3;
+    color: #111827;
+}
+
+.food-description {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 42px;
+    margin: 0 0 14px;
+}
+
+/* =========================================
+   FOOD INFORMATION
+   ========================================= */
+
+.food-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.food-info span {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* =========================================
+   PRICE
+   ========================================= */
+
+.food-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #16a34a;
+    margin: 10px 0;
+}
+
+/* =========================================
+   FOOD STATUS
+   ========================================= */
+
+.food-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-unavailable {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =========================================
+   FOOD TYPE
+   ========================================= */
+
+.food-type-veg {
+    color: #15803d;
+    background: #dcfce7;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.food-type-nonveg {
+    color: #b91c1c;
+    background: #fee2e2;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   ACTION BUTTONS
+   ========================================= */
+
+.food-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.food-actions .edit-button,
+.food-actions .delete-button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.food-actions .edit-button {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.food-actions .edit-button:hover {
+    background: #dbeafe;
+}
+
+.food-actions .delete-button {
+    background: #fbf5f4;
+    color: #8f2d21;
+}
+
+.food-actions .delete-button:hover {
+    background: #f6e9e7;
+}
+
+/* =========================================
+   LOADING / ERROR
+   ========================================= */
+
+.loading-message,
+.error-message {
+    text-align: center;
+    padding: 40px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #6b7280;
+}
+
+.error-message {
+    color: #8f2d21;
+    background: #fbf5f4;
+}
+
+/* =========================================
+   MODAL
+   ========================================= */
+
+.food-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.food-modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+}
+
+.close-button {
+    float: right;
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* =========================================
+   FORM
+   ========================================= */
+
+#foodForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#foodForm label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+#foodForm input,
+#foodForm textarea,
+#foodForm select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+#foodForm textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+#foodForm input:focus,
+#foodForm textarea:focus,
+#foodForm select:focus {
+    border-color: #2563eb;
+}
+
+#saveFoodButton {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#saveFoodButton:hover {
+    background: #1d4ed8;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1050px) {
+    #foodContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-navbar {
+        padding: 0 15px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .admin-navbar-links {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .admin-food {
+        padding: 20px 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter-container {
+        grid-template-columns: 1fr;
+    }
+
+    #foodContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .food-image-wrapper {
+        height: 200px;
+    }
+}
+
+.admin-food-page .admin-page,
+.admin-page {
+    min-height: calc(100vh - 64px);
+    padding: 32px 0 56px;
+    background: #f7f8fa;
+}
+
+.admin-container {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+body .admin-navbar {
+    min-height: 64px;
+    padding: 0 clamp(18px, 4vw, 48px);
+}
+
+.admin-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-nav-actions button {
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 1px solid #dedbd8;
+    border-radius: 6px;
+    background: #fff;
+    color: #373737;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-nav-actions button:hover {
+    border-color: #b84600;
+    background: #fff8f4;
+    color: #b84600;
+}
+
+.admin-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.admin-page .page-header .page-label {
+    margin: 0 0 6px;
+    color: #b84600;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.admin-page .page-header h1 {
+    margin: 0;
+    color: #252525;
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.admin-page .page-header > div > p:last-child {
+    margin: 6px 0 0;
+    color: #686868;
+    font-size: 14px;
+}
+
+.admin-page .add-button,
+.admin-page #saveFoodButton {
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid #b84600;
+    border-radius: 6px;
+    background: #b84600;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-page .add-button:hover,
+.admin-page #saveFoodButton:hover {
+    border-color: #a33e00;
+    background: #a33e00;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgb(163 62 0 / 18%);
+}
+
+.admin-page .filter-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(100%, 860px);
+    margin: 0 auto 24px;
+    padding: 14px;
+    border: 1px solid #e5e2df;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+}
+
+.admin-page .filter-box input,
+.admin-page .filter-box select {
+    min-height: 40px;
+    padding: 8px 11px;
+    border: 1px solid #d8dadd;
+    border-radius: 5px;
+    background: #fff;
+    color: #292929;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.admin-page .filter-box input {
+    flex: 1 1 320px;
+    max-width: 520px;
+}
+
+.admin-page .filter-box select {
+    flex: 0 1 250px;
+}
+
+.admin-page .filter-box input:focus,
+.admin-page .filter-box select:focus {
+    border-color: #b84600;
+    box-shadow: 0 0 0 3px rgb(184 70 0 / 12%);
+}
+
+.admin-page #foodContainer {
+    width: min(100%, 1160px);
+    margin: 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-page #foodContainer .food-card {
+    border: 1px solid #e5e2df;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-page #foodContainer .food-card:hover {
+    transform: none;
+    border-color: #d5cec8;
+    box-shadow: 0 5px 16px rgb(0 0 0 / 8%);
+}
+
+.admin-page .food-actions {
+    justify-content: center;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.admin-page .food-actions .edit-button,
+.admin-page .food-actions .delete-button {
+    flex: 0 1 120px;
+    min-height: 36px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.admin-page .food-actions .edit-button {
+    border: 1px solid #b84600;
+    background: #b84600;
+    color: #fff;
+}
+
+.admin-page .food-actions .edit-button:hover {
+    border-color: #a33e00;
+    background: #a33e00;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgb(163 62 0 / 18%);
+}
+
+.admin-page .food-actions .delete-button {
+    border: 1px solid #e4d1cd;
+    background: #fff;
+    color: #9b3325;
+}
+
+.admin-page .food-actions .delete-button:hover {
+    border-color: #9b3325;
+    background: #fbf5f4;
+    transform: translateY(-1px);
+}
+
+.admin-page button:focus-visible,
+.modal button:focus-visible {
+    outline: 3px solid rgb(184 70 0 / 28%);
+    outline-offset: 2px;
+}
+
+@media (max-width: 1050px) {
+    .admin-page #foodContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    body .admin-navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 12px;
+        padding: 10px 16px;
+    }
+
+    .admin-brand {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .admin-nav-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .admin-nav-actions button {
+        min-height: 34px;
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+
+    .admin-container {
+        width: calc(100% - 32px);
+    }
+
+    .admin-page .page-header {
+        align-items: flex-start;
+    }
+
+    .admin-page .filter-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-page .filter-box input,
+    .admin-page .filter-box select {
+        width: 100%;
+        max-width: none;
+        flex-basis: auto;
+    }
+
+    .admin-page #foodContainer {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .admin-page .page-header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .admin-page .page-header .add-button {
+        width: 100%;
+    }
+}
+
+/* Modern FoodFusion admin visual refresh */
+.admin-navbar {
+    background: rgba(255,255,255,.97) !important;
+    border-bottom: 1px solid #ececec !important;
+    box-shadow: 0 5px 22px rgba(0,0,0,.04);
+}
+
+.admin-brand {
+    color: #ff5a1f !important;
+}
+
+.admin-brand span {
+    background: #fff0e8 !important;
+    color: #ff5a1f !important;
+    border-radius: 999px !important;
+}
+
+.admin-page {
+    background:
+        radial-gradient(circle at top right, #fff0e8 0, transparent 25%),
+        #f7f7f7 !important;
+}
+
+.admin-container {
+    max-width: 1250px !important;
+}
+
+.dashboard-section,
+.stat-card,
+.action-card,
+.partner-card,
+.restaurants-section,
+.orders-section,
+.food-section {
+    border-radius: 20px !important;
+    border-color: #ededed !important;
+    box-shadow: 0 12px 35px rgba(20,20,20,.055) !important;
+}
+
+.action-card:hover,
+.partner-card:hover,
+.stat-card:hover {
+    border-color: #ffd0bd !important;
+    transform: translateY(-2px);
+}
+
+.primary-button,
+.add-button,
+.save-button,
+.map-button,
+.refresh-button {
+    background: #ff5a1f !important;
+    border-color: #ff5a1f !important;
+    border-radius: 12px !important;
+}
+
+.primary-button:hover,
+.add-button:hover,
+.save-button:hover,
+.map-button:hover {
+    background: #ef4d15 !important;
+}
+
+input, select, textarea {
+    border-radius: 12px !important;
+}
+
+.modal-content {
+    border-radius: 22px !important;
+}

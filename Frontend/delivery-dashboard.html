@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodFusion - Delivery Partner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+    <link rel="stylesheet" href="css/delivery-dashboard.css">
+</head>
+<body>
+
+<nav class="admin-navbar">
+    <div class="admin-brand">
+        🍴 FoodFusion
+        <span>Delivery</span>
+    </div>
+
+    <div class="admin-user">
+        <span id="partnerName">Delivery Partner</span>
+        <button onclick="logoutPartner()">Logout</button>
+    </div>
+</nav>
+
+<main class="admin-page delivery-page">
+    <div class="admin-container">
+
+        <div class="dashboard-header delivery-header">
+            <div>
+                <p class="page-label">DELIVERY PARTNER PANEL</p>
+                <h1>My Deliveries</h1>
+                <p id="partnerInfo" class="partner-subtitle">Loading...</p>
+            </div>
+
+            <button class="refresh-button" onclick="loadDashboard()">↻ Refresh</button>
+            <a class="refresh-button" href="demo-map.html" style="text-decoration:none;display:inline-flex;align-items:center;">🗺️ Demo Map</a>
+        </div>
+
+        <section class="delivery-stats">
+            <div class="delivery-stat-card">
+                <div class="delivery-stat-icon">🍴</div>
+                <div>
+                    <p>Mapped Restaurants</p>
+                    <h2 id="restaurantCount">0</h2>
+                </div>
+            </div>
+
+            <div class="delivery-stat-card">
+                <div class="delivery-stat-icon">📦</div>
+                <div>
+                    <p>Active Orders</p>
+                    <h2 id="activeCount">0</h2>
+                </div>
+            </div>
+
+            <div class="delivery-stat-card">
+                <div class="delivery-stat-icon">🟢</div>
+                <div>
+                    <p>Status</p>
+                    <h2 id="availabilityStatus">AVAILABLE</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="delivery-location-banner">
+            <div class="delivery-location-icon">📍</div>
+            <div>
+                <p class="page-label">SIMULATED LOCATION</p>
+                <h2>Demo delivery tracking</h2>
+                <p id="locationSharingStatus">Demo mode · no GPS permission required</p>
+            </div>
+        </section>
+
+        <section class="demo-tracking-panel">
+            <div class="demo-tracking-heading">
+                <div>
+                    <p class="page-label">COLLEGE PRESENTATION MODE</p>
+                    <h2>🎬 Demo Delivery Tracking</h2>
+                    <p>Step-by-step demo: accept assignment → confirm restaurant pickup → start delivery → mark delivered. No live GPS is used.</p>
+                </div>
+                <span id="demoModeBadge" class="demo-mode-badge">READY</span>
+            </div>
+            <div class="demo-tracking-body">
+                <div class="demo-map-preview" id="demoTrackingMap">
+                    <img src="assets/foodfusion-demo-map.png" alt="FoodFusion simulated delivery map">
+                    <div id="demoPartnerDot" class="demo-partner-dot" style="left:57%;top:57%;">🏍️</div>
+                    <div class="demo-route-label">1. Restaurant pickup → 2. Customer drop-off</div>
+                    <div class="demo-map-legend-inline"><span>🍴 Pickup point</span><span>🏍️ Your partner</span><span>🏠 Customer</span></div>
+                </div>
+                <div class="demo-tracking-controls">
+                    <div class="demo-current-order">
+                        <span>Demo order</span>
+                        <strong id="demoOrderLabel">No active order selected</strong>
+                    </div>
+                    <div class="demo-stage" id="demoStageText">Select a ready/assigned order and start the simulation.</div>
+                    <div class="demo-progress-track"><div id="demoProgressBar" class="demo-progress-bar"></div></div>
+                    <div class="demo-progress-meta"><span id="demoProgressText">0%</span><span id="demoEtaText">Demo ETA: --</span></div>
+                    <div class="demo-control-row">
+                        <button type="button" id="startDemoTrackingBtn" class="demo-primary" onclick="startDemoTracking()">▶ Start Demo Delivery</button>
+                        <button type="button" class="demo-secondary" onclick="stopDemoTracking()">■ Stop</button>
+                    </div>
+                    <small class="demo-help">Tip: keep the Customer Order Details page open in another tab. Its tracking map will update from the same simulated GPS data.</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="delivery-section">
+            <h2>Orders Assigned to You</h2>
+            <p class="delivery-section-help">Only orders assigned to your partner account appear here. Accept first, then confirm pickup.</p>
+            <div id="ordersMessage" class="message"></div>
+            <div id="deliveryOrders" class="delivery-orders"></div>
+        </section>
+
+    </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/delivery-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cart - FoodFusion</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                🍴 FoodFusion
+            </a>
+
+            <div class="nav-links">
+
+                <a href="restaurants.html">
+                    Restaurants
+                </a>
+
+                <a href="orders.html">
+                    My Orders
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <a href="cart.html" class="cart-button">
+                    🛒 Cart
+                    <span id="cartCount">0</span>
+                </a>
+
+                <a href="profile.html" class="profile-button">
+                    👤 Profile
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= CART PAGE ================= -->
+
+    <main class="cart-page">
+
+        <div class="cart-container">
+
+            <div class="cart-heading">
+
+                <button
+                    class="back-button"
+                    onclick="window.location.href='restaurants.html'">
+
+                    ← Continue Shopping
+
+                </button>
+
+                <h1>
+                    Your Cart
+                </h1>
+
+                <p>
+                    Review your items before placing the order.
+                </p>
+
+            </div>
+
+
+            <!-- ================= EMPTY CART ================= -->
+
+            <div
+                id="emptyCart"
+                class="empty-cart hidden">
+
+                <div class="empty-cart-icon">
+                    🛒
+                </div>
+
+                <h2>
+                    Your cart is empty
+                </h2>
+
+                <p>
+                    Add some delicious food to get started.
+                </p>
+
+                <button
+                    class="primary-button"
+                    onclick="window.location.href='restaurants.html'">
+
+                    Browse Restaurants
+
+                </button>
+
+            </div>
+
+
+            <!-- ================= CART CONTENT ================= -->
+
+            <div
+                id="cartContent"
+                class="cart-layout hidden">
+
+
+                <!-- ================= CART ITEMS ================= -->
+
+                <section class="cart-items-section">
+
+                    <div class="cart-section-header">
+
+                        <h2>
+                            Cart Items
+                        </h2>
+
+                        <button
+                            class="clear-cart-button"
+                            onclick="clearCart()">
+
+                            Clear Cart
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="cartItems"
+                        class="cart-items">
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================= ORDER SUMMARY ================= -->
+
+                <aside class="order-summary">
+
+                    <h2>
+                        Order Summary
+                    </h2>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Items
+                        </span>
+
+                        <span id="summaryItems">
+                            ₹0.00
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Delivery Fee
+                        </span>
+
+                        <span id="summaryDelivery">
+                            ₹40.00
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>
+                            Taxes
+                        </span>
+
+                        <span id="summaryTax">
+                            ₹0.00
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-row discount-row">
+
+                        <span>
+                            Discount
+                        </span>
+
+                        <span id="summaryDiscount">
+                            - ₹0.00
+                        </span>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <div class="summary-total">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <span id="summaryTotal">
+                            ₹0.00
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="checkout-button"
+                        onclick="proceedToCheckout()">
+
+                        Proceed to Checkout →
+
+                    </button>
+
+
+                    <p class="secure-text">
+                        🔒 Secure checkout
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h3>
+                    🍴 FoodFusion
+                </h3>
+
+                <p>
+                    Your favorite food, delivered to your door.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="restaurants.html">
+                    Restaurants
+                </a>
+
+                <a href="orders.html">
+                    My Orders
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    FoodFusion
+                </h4>
+
+                <p>
+                    Fresh food
+                </p>
+
+                <p>
+                    Fast delivery
+                </p>
+
+                <p>
+                    Easy ordering
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 FoodFusion. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+
+</body>
+
+</html>

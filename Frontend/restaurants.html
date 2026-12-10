@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FoodFusion - Restaurants</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="css/restaurant.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="index.html"
+           class="logo">
+
+            🍴 FoodFusion
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="restaurants.html"
+               class="active-link">
+                Restaurants
+            </a>
+
+            <a href="decision-wheel.html">
+                🎡 Decision Wheel
+            </a>
+
+            <a href="multi-restaurant.html">
+                🍱 Multi-Restaurant
+            </a>
+
+            <a href="orders.html">
+                Orders
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a href="cart.html"
+               class="cart-button">
+
+                🛒 Cart
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <a href="login.html"
+               id="loginButton"
+               class="login-button">
+
+                Login
+
+            </a>
+
+
+            <a href="profile.html"
+               id="profileButton"
+               class="profile-button hidden">
+
+                👤 Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <div class="section-container">
+
+        <span class="section-label">
+            DISCOVER
+        </span>
+
+        <h1>
+            Restaurants
+        </h1>
+
+        <p>
+            Explore restaurants and discover
+            your favorite food.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= RESTAURANT CONTENT ================= -->
+
+<main class="restaurants-page">
+
+    <div class="section-container">
+
+
+        <!-- SEARCH -->
+
+        <div class="restaurant-search">
+
+            <div class="restaurant-search-box">
+
+                <span>
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    id="restaurantSearch"
+                    placeholder="Search restaurants or food..."
+                >
+
+            </div>
+
+
+            <button
+                id="searchRestaurantButton"
+                class="primary-button">
+
+                Search
+
+            </button>
+
+        </div>
+
+
+
+        <!-- FILTER AREA -->
+
+        <div class="restaurant-layout">
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="filter-sidebar">
+
+                <div class="filter-header">
+
+                    <h3>
+                        Filters
+                    </h3>
+
+                    <button
+                        id="clearFilters">
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+
+                <!-- CUISINE -->
+
+                <div class="filter-group">
+
+                    <h4>
+                        Cuisine
+                    </h4>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="checkbox"
+                            value="Indian"
+                            class="cuisine-filter"
+                        >
+
+                        <span>
+                            Indian
+                        </span>
+
+                    </label>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="checkbox"
+                            value="South Indian"
+                            class="cuisine-filter"
+                        >
+
+                        <span>
+                            South Indian
+                        </span>
+
+                    </label>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="checkbox"
+                            value="Chinese"
+                            class="cuisine-filter"
+                        >
+
+                        <span>
+                            Chinese
+                        </span>
+
+                    </label>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="checkbox"
+                            value="Fast Food"
+                            class="cuisine-filter"
+                        >
+
+                        <span>
+                            Fast Food
+                        </span>
+
+                    </label>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="checkbox"
+                            value="Pizza"
+                            class="cuisine-filter"
+                        >
+
+                        <span>
+                            Pizza
+                        </span>
+
+                    </label>
+
+                    <label class="filter-option">
+
+                        <input
+                            type="checkbox"
+                            value="Juice Bar"
+                            class="cuisine-filter"
+                        >
+
+                        <span>
+                            Juice Bar
+                        </span>
+
+                    </label>
+
+                    <label class="filter-option">
+
+                        <input
+                            type="checkbox"
+                            value="Desserts &amp; Sweets"
+                            class="cuisine-filter"
+                        >
+
+                        <span>
+                            Desserts &amp; Sweets
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- RATING -->
+
+                <div class="filter-group">
+
+                    <h4>
+                        Rating
+                    </h4>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="radio"
+                            name="rating"
+                            value="4"
+                            class="rating-filter"
+                        >
+
+                        <span>
+                            ⭐ 4.0+
+                        </span>
+
+                    </label>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="radio"
+                            name="rating"
+                            value="3"
+                            class="rating-filter"
+                        >
+
+                        <span>
+                            ⭐ 3.0+
+                        </span>
+
+                    </label>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="radio"
+                            name="rating"
+                            value="0"
+                            class="rating-filter"
+                        >
+
+                        <span>
+                            Any Rating
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- VEG -->
+
+                <div class="filter-group">
+
+                    <h4>
+                        Food Type
+                    </h4>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="checkbox"
+                            id="vegOnly"
+                        >
+
+                        <span>
+                            🟢 Vegetarian
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+            </aside>
+
+
+
+            <!-- RESTAURANT RESULTS -->
+
+            <section class="restaurant-results">
+
+                <div class="results-header">
+
+                    <div>
+
+                        <h2>
+                            Available Restaurants
+                        </h2>
+
+                        <p id="resultCount">
+                            Loading...
+                        </p>
+
+                    </div>
+
+
+                    <select
+                        id="sortRestaurants">
+
+                        <option value="default">
+                            Sort: Recommended
+                        </option>
+
+                        <option value="rating">
+                            Rating: High to Low
+                        </option>
+
+                        <option value="delivery">
+                            Delivery: Fastest
+                        </option>
+
+                        <option value="name">
+                            Name: A-Z
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    id="restaurantContainer"
+                    class="restaurant-grid">
+
+                    <div class="loading">
+
+                        Loading restaurants...
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="noRestaurants"
+                    class="no-results hidden">
+
+                    <div class="no-results-icon">
+                        🍽️
+                    </div>
+
+                    <h3>
+                        No restaurants found
+                    </h3>
+
+                    <p>
+                        Try changing your search
+                        or filters.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+
+            <h2>
+                🍴 FoodFusion
+            </h2>
+
+            <p>
+                Discover food, choose together,
+                and order smarter.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Quick Links
+            </h3>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="restaurants.html">
+                Restaurants
+            </a>
+
+            <a href="cart.html">
+                Cart
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Features
+            </h3>
+
+            <a href="decision-wheel.html">
+                Decision Wheel
+            </a>
+
+            <a href="multi-restaurant.html">
+                Multi-Restaurant
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Account
+            </h3>
+
+            <a href="login.html">
+                Login
+            </a>
+
+            <a href="register.html">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 FoodFusion. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<script src="js/api.js"></script>
+
+<script src="js/auth.js"></script>
+
+<script src="js/restaurants.js"></script>
+
+
+</body>
+
+</html>

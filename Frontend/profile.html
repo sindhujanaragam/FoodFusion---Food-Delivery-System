@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your FoodFusion account details.">
+    <title>Your Profile - FoodFusion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feature-pages.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">FoodFusion</a>
+            <nav class="nav-links">
+                <a href="restaurants.html">Restaurants</a>
+                <a href="decision-wheel.html">Decide</a>
+                <a href="multi-restaurant.html">Multi-Restaurant</a>
+                <a href="orders.html">Orders</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-button">Cart <span id="cartCount">0</span></a>
+                <button id="logoutButton" class="feature-button feature-button-small" type="button">Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="feature-page section-container">
+        <section class="feature-heading">
+            <p class="section-label">ACCOUNT</p>
+            <h1>Your profile</h1>
+            <p>Keep your contact and delivery details up to date.</p>
+        </section>
+        <form id="profileForm" class="feature-panel feature-profile-form">
+            <label>Name<input id="profileName" name="name" autocomplete="name" required></label>
+            <label>Email<input id="profileEmail" name="email" type="email" autocomplete="email" required></label>
+            <label>Phone<input id="profilePhone" name="phone" type="tel" autocomplete="tel"></label>
+            <label>Address<input id="profileAddress" name="address" autocomplete="street-address"></label>
+            <label>City<input id="profileCity" name="city" autocomplete="address-level2"></label>
+            <label>PIN code<input id="profilePincode" name="pincode" inputmode="numeric" autocomplete="postal-code"></label>
+            <div class="feature-form-actions">
+                <button class="feature-button" type="submit">Save changes</button>
+                <p id="profileMessage" class="feature-message" role="status" aria-live="polite"></p>
+            </div>
+        </form>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

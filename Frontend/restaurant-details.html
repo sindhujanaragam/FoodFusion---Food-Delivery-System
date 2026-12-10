@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Restaurant Menu - FoodFusion</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/restaurant-details.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                🍴 FoodFusion
+            </a>
+
+            <div class="nav-links">
+                <a href="restaurants.html">Restaurants</a>
+                <a href="orders.html">My Orders</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-button">
+                    🛒 Cart
+                    <span id="cartCount">0</span>
+                </a>
+
+                <a href="profile.html" class="profile-button">
+                    👤 Profile
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- ================= RESTAURANT HEADER ================= -->
+
+    <section class="restaurant-header">
+
+        <div class="restaurant-header-container">
+
+            <button class="back-button" onclick="goBack()">
+                ← Back to Restaurants
+            </button>
+
+            <div id="restaurantLoading" class="loading">
+                Loading restaurant...
+            </div>
+
+            <div id="restaurantInfo" class="restaurant-info hidden">
+
+                <div class="restaurant-cover">
+                    <img id="restaurantImage"
+                         src=""
+                         alt="Restaurant">
+                </div>
+
+                <div class="restaurant-details">
+
+                    <h1 id="restaurantName">
+                        Restaurant Name
+                    </h1>
+
+                    <p id="restaurantDescription">
+                        Restaurant description
+                    </p>
+
+                    <div class="restaurant-meta">
+
+                        <span id="restaurantCuisine">
+                            🍽️ Cuisine
+                        </span>
+
+                        <span id="restaurantRating">
+                            ⭐ 4.5
+                        </span>
+
+                        <span id="restaurantDelivery">
+                            🛵 30 min
+                        </span>
+
+                        <span id="restaurantFee">
+                            💰 ₹40 delivery
+                        </span>
+
+                    </div>
+
+                    <div id="restaurantStatus"
+                         class="restaurant-status">
+                        Open
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MENU ================= -->
+
+    <main class="menu-section">
+
+        <div class="menu-container">
+
+            <div class="menu-heading">
+
+                <div>
+                    <h2>Menu</h2>
+                    <p>Select your favorite food items</p>
+                </div>
+
+                <div class="menu-search">
+
+                    <input
+                        type="text"
+                        id="menuSearch"
+                        placeholder="Search food..."
+                        onkeyup="searchMenu()"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Categories -->
+
+            <div id="categoryContainer"
+                 class="category-container">
+
+                <button
+                    class="category-button active"
+                    onclick="filterCategory('all', this)">
+                    All
+                </button>
+
+            </div>
+
+
+            <!-- Menu Items -->
+
+            <div id="menuContainer"
+                 class="menu-grid">
+
+                <div class="loading">
+                    Loading menu...
+                </div>
+
+            </div>
+
+
+            <!-- No Items -->
+
+            <div id="noMenuItems"
+                 class="no-menu hidden">
+
+                <div class="no-menu-icon">
+                    🍽️
+                </div>
+
+                <h3>No food items found</h3>
+
+                <p>
+                    Try another search or category.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= CART FLOATING BUTTON ================= -->
+
+    <a href="cart.html"
+       class="floating-cart">
+
+        🛒
+
+        <span id="floatingCartCount">
+            0
+        </span>
+
+    </a>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+                <h3>🍴 FoodFusion</h3>
+
+                <p>
+                    Your favorite food, delivered to your door.
+                </p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+
+                <a href="restaurants.html">
+                    Restaurants
+                </a>
+
+                <a href="orders.html">
+                    Orders
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+            </div>
+
+            <div>
+                <h4>FoodFusion</h4>
+
+                <p>Fresh food</p>
+                <p>Fast delivery</p>
+                <p>Easy ordering</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 FoodFusion. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/restaurant-details.js"></script>
+
+</body>
+</html>

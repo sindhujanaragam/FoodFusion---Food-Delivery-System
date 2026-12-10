@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="See the latest updates for your FoodFusion orders.">
+    <title>Order Updates - FoodFusion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feature-pages.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">FoodFusion</a>
+            <nav class="nav-links">
+                <a href="restaurants.html">Restaurants</a>
+                <a href="decision-wheel.html">Decide</a>
+                <a href="multi-restaurant.html">Multi-Restaurant</a>
+                <a href="orders.html">Orders</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-button">Cart <span id="cartCount">0</span></a>
+                <a href="login.html" id="loginButton" class="login-button">Login</a>
+                <a href="profile.html" id="profileButton" class="profile-button hidden">Profile</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="feature-page section-container">
+        <section class="feature-heading">
+            <p class="section-label">ORDER ACTIVITY</p>
+            <h1>Your latest updates</h1>
+            <p>Order status updates appear here as your orders progress.</p>
+        </section>
+        <output id="updatesMessage" class="feature-message" aria-live="polite">Loading order updates...</output>
+        <div id="orderUpdates" class="feature-updates"></div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FoodFusion - Login</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="css/auth.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="index.html"
+           class="logo">
+
+            🍴 FoodFusion
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="restaurants.html">
+                Restaurants
+            </a>
+
+            <a href="decision-wheel.html">
+                🎡 Decision Wheel
+            </a>
+
+            <a href="multi-restaurant.html">
+                🍱 Multi-Restaurant
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a href="register.html"
+               class="login-button">
+
+                Register
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- ================= LOGIN ================= -->
+
+<main class="auth-page">
+
+    <div class="auth-container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="auth-info">
+
+            <div class="auth-logo">
+
+                🍴
+
+            </div>
+
+
+            <h1>
+                Welcome Back!
+            </h1>
+
+
+            <p>
+
+                Login to FoodFusion and discover
+                delicious food from your favorite
+                restaurants.
+
+            </p>
+
+
+            <div class="auth-feature">
+
+                <span>
+                    🍕
+                </span>
+
+                <div>
+
+                    <strong>
+                        Discover Restaurants
+                    </strong>
+
+                    <p>
+                        Explore restaurants and
+                        delicious food.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-feature">
+
+                <span>
+                    🎡
+                </span>
+
+                <div>
+
+                    <strong>
+                        Decide Together
+                    </strong>
+
+                    <p>
+                        Use our group decision wheel
+                        with your friends.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-feature">
+
+                <span>
+                    🍱
+                </span>
+
+                <div>
+
+                    <strong>
+                        Order Smarter
+                    </strong>
+
+                    <p>
+                        Manage food from multiple
+                        restaurants.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="auth-card">
+
+            <div class="auth-card-header">
+
+                <h2>
+                    Login
+                </h2>
+
+                <p>
+                    Enter your account details
+                </p>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div id="loginError"
+                 class="auth-error hidden">
+            </div>
+
+<form id="loginForm">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- REMEMBER -->
+
+                <div class="form-options">
+
+                    <label class="checkbox-label">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        <span>
+                            Remember me
+                        </span>
+
+                    </label>
+
+                    <a href="#">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    id="loginSubmit"
+                    class="auth-submit"
+                >
+
+                    Login
+
+                </button>
+
+
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <div class="auth-switch">
+
+                <p>
+
+                    Don't have an account?
+
+                    <a href="register.html">
+                        Create Account
+                    </a>
+
+                </p>
+
+                <p>
+                    Admin?
+                    <a href="admin-login.html">
+                        Admin login
+                    </a>
+                </p>
+
+                <p>
+                    Delivery Partner?
+                    <a href="delivery-login.html">
+                        Delivery Partner login
+                    </a>
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="simple-footer">
+
+    <p>
+        © 2026 FoodFusion. All rights reserved.
+    </p>
+
+</footer>
+
+
+
+<script src="js/api.js"></script>
+
+<script src="js/auth.js"></script>
+
+
+</body>
+
+</html>

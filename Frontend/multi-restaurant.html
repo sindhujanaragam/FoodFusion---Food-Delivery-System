@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add food from several FoodFusion restaurants to one cart.">
+    <title>Multi-Restaurant Ordering - FoodFusion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/feature-pages.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">FoodFusion</a>
+            <nav class="nav-links">
+                <a href="restaurants.html">Restaurants</a>
+                <a href="decision-wheel.html">Decide</a>
+                <a href="multi-restaurant.html" aria-current="page">Multi-Restaurant</a>
+                <a href="orders.html">Orders</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-button">Cart <span id="cartCount">0</span></a>
+                <a href="login.html" id="loginButton" class="login-button">Login</a>
+                <a href="profile.html" id="profileButton" class="profile-button hidden">Profile</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="feature-page section-container">
+        <section class="feature-heading">
+            <p class="section-label">ONE SHARED CART</p>
+            <h1>Order across restaurants</h1>
+            <p>Add items from different menus, then review them together in your cart.</p>
+        </section>
+        <section class="smart-multi-banner">
+            <div class="smart-multi-icon">📍</div>
+            <div>
+                <p class="section-label">SMART 5 KM DELIVERY</p>
+                <h2>One cart. Nearby restaurants. Lower delivery cost.</h2>
+                <p>
+                    Add food from multiple restaurants. At checkout, share your location.
+                    FoodFusion keeps restaurants within 5 km together, removes far-away restaurants,
+                    recalculates the delivery fee, and maps one delivery partner to the nearby group.
+                </p>
+            </div>
+        </section>
+
+        <output id="menuMessage" class="feature-message" aria-live="polite">Loading menus...</output>
+        <div id="multiRestaurantMenus" class="feature-menu-list"></div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/multi-restaurant.js"></script>
+</body>
+</html>

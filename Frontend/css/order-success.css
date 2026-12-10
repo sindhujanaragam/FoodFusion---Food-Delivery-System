@@ -1,0 +1,170 @@
+/* ===============================
+   ORDER SUCCESS PAGE
+================================ */
+
+.success-page {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 650px;
+    background: white;
+    padding: 45px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ===============================
+   SUCCESS ICON
+================================ */
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #28a745;
+    color: white;
+
+    font-size: 45px;
+    font-weight: bold;
+}
+
+.success-card h1 {
+    margin-bottom: 12px;
+    font-size: 30px;
+}
+
+.success-message {
+    color: #666;
+    line-height: 1.6;
+}
+
+
+/* ===============================
+   ORDER INFO
+================================ */
+
+.order-info {
+    margin: 30px 0;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 16px 20px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row span {
+    color: #666;
+}
+
+.info-row strong {
+    color: #222;
+}
+
+.total-row {
+    background: #fafafa;
+    font-size: 18px;
+}
+
+.total-row strong {
+    font-size: 20px;
+}
+
+
+/* ===============================
+   BUTTONS
+================================ */
+
+.success-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.success-actions button {
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-button {
+    border: none;
+    background: #ff6b35;
+    color: white;
+}
+
+.secondary-button {
+    border: 1px solid #ddd;
+    background: white;
+    color: #333;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    opacity: 0.9;
+}
+
+.orders-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #ff6b35;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+/* ===============================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .success-card {
+        padding: 30px 20px;
+    }
+
+    .success-card h1 {
+        font-size: 25px;
+    }
+
+    .success-actions {
+        flex-direction: column;
+    }
+
+    .success-actions button {
+        width: 100%;
+    }
+
+    .info-row {
+        padding: 14px;
+    }
+}
