@@ -1,4 +1,7 @@
-const API_BASE_URL = "http://localhost:8082/api";
+const BACKEND_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+    ? "http://localhost:8082"
+    : "https://YOUR-BACKEND-NAME.onrender.com";
+const API_BASE_URL = BACKEND_URL + "/api";
 
 // ==============================
 // COMMON API REQUEST FUNCTION
