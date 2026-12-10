@@ -581,7 +581,7 @@ async function checkBackendStatus() {
         );
 
     const [healthResult, databaseResult] = await Promise.allSettled([
-        fetch(BACKEND_URL + "/actuator/health"),
+        fetch(https://foodfusion-food-delivery-system.onrender.com + "/actuator/health"),
         apiGet("/restaurants")
     ]);
 
