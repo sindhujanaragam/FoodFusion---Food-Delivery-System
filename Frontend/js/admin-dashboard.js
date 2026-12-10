@@ -581,7 +581,7 @@ async function checkBackendStatus() {
         );
 
     const [healthResult, databaseResult] = await Promise.allSettled([
-        fetch("http://localhost:8082/actuator/health"),
+        fetch(BACKEND_URL + "/actuator/health"),
         apiGet("/restaurants")
     ]);
 
